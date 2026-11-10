@@ -166,7 +166,7 @@ showDashboard();
 
 }catch(error){
 message("loginMessage",error.message);
-}else{
+}finally{
 $("loginBtn").disabled=false;
 }
 

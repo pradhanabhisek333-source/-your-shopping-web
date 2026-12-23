@@ -4,83 +4,524 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Campus Marketplace</title>
+<title>Your Shopping | Campus Marketplace</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5fa;color:#222}
-header{background:#173b70;color:white;padding:20px;text-align:center}
-.container{max-width:900px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 2px 10px #ddd}
-input,select,button,textarea{
-width:100%;padding:12px;margin:8px 0;
-border:1px solid #ccc;border-radius:7px;font-size:16px
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-button{background:#1769aa;color:white;border:0;cursor:pointer}
-button:hover{background:#104d80}
-.product{border:1px solid #ddd;padding:15px;margin:12px 0;border-radius:10px}
-.product img{width:100%;max-height:220px;object-fit:contain}
-.small{color:#666;font-size:13px}
-.hidden{display:none}
-a{color:#1769aa}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #202938;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+  background: #ffffff;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #1769aa;
+}
+
+.logo span {
+  color: #ff8b24;
+}
+
+.search {
+  flex: 1;
+  max-width: 500px;
+  display: flex;
+  background: #f0f3f8;
+  border-radius: 30px;
+  padding: 5px 15px;
+}
+
+.search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px;
+}
+
+.search button {
+  background: #1769aa;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+}
+
+.nav-btn {
+  background: #1769aa;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* CATEGORY BAR */
+
+.categories {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 16px;
+  background: white;
+  border-top: 1px solid #eee;
+  overflow-x: auto;
+}
+
+.categories button {
+  background: transparent;
+  color: #344054;
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+.categories button:hover {
+  color: #1769aa;
+}
+
+/* HERO */
+
+.hero {
+  margin: 25px auto;
+  max-width: 1200px;
+  padding: 45px 35px;
+  border-radius: 18px;
+  background: linear-gradient(120deg,#123e72,#2585cf);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  line-height: 1.7;
+  color: #e7f2ff;
+}
+
+.hero button {
+  margin-top: 20px;
+  background: #ff941f;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.hero-icon {
+  font-size: 100px;
+}
+
+/* MAIN */
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 20px 40px;
+}
+
+.section-title {
+  margin: 28px 0 18px;
+}
+
+.section-title h2 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.section-title p {
+  color: #718096;
+}
+
+/* CARDS */
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.05);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #1769aa;
+}
+
+.primary-btn {
+  width: 100%;
+  background: #1769aa;
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.primary-btn:hover {
+  background: #104d80;
+}
+
+.small {
+  color: #718096;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* LOGIN */
+
+.login-wrap {
+  max-width: 480px;
+  margin: 35px auto;
+}
+
+.login-wrap h2 {
+  margin-bottom: 10px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  background: #e9f3ff;
+  border: 1px solid #c9e1ff;
+}
+
+.dashboard h2 {
+  color: #1769aa;
+  margin-bottom: 10px;
+}
+
+.logout-btn {
+  background: #e74c3c;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+/* PRODUCT GRID */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.product {
+  background: white;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 3px 13px rgba(0,0,0,.06);
+  transition: .2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 20px rgba(0,0,0,.10);
+}
+
+.product img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  background: #f8f9fb;
+  padding: 12px;
+}
+
+.product-info {
+  padding: 16px;
+}
+
+.product-info h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.price {
+  color: #1769aa;
+  font-size: 21px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.type {
+  display: inline-block;
+  background: #e6f2ff;
+  color: #1769aa;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.description {
+  color: #667085;
+  font-size: 14px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.seller {
+  color: #667085;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.contact-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #159b62;
+  color: white;
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+  background: #142b46;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 30px;
+}
+
+footer p {
+  color: #c8d5e5;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .product-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero-icon {
+    font-size: 65px;
+  }
+}
+
+@media(max-width:550px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 13px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .search {
+    order: 3;
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  .categories {
+    justify-content: flex-start;
+    gap: 25px;
+  }
+
+  .hero {
+    margin: 15px;
+    padding: 28px 20px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .hero-icon {
+    font-size: 45px;
+  }
+
+  .container {
+    padding: 12px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 17px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>Campus Marketplace</h1>
-<p>Buy • Sell • Rent • Connect</p>
-</header>
+<!-- NAVIGATION -->
 
-<div class="container">
+<nav class="topbar">
+  <div class="logo">Your<span>Shopping</span></div>
 
-<section class="card" id="loginBox">
-<h2>Student Login / Register</h2>
-<p>Enter your details to access the marketplace.</p>
+  <div class="search">
+    <input id="searchInput" placeholder="Search products...">
+    <button id="searchBtn">Search</button>
+  </div>
 
-<input id="studentName" placeholder="Your full name">
-<input id="phone" type="tel" placeholder="+91XXXXXXXXXX">
+  <button class="nav-btn" id="accountBtn">Login</button>
+</nav>
 
-<button id="loginBtn">Enter Marketplace</button>
-<p id="loginMessage" class="small"></p>
-<p class="small">No OTP • No SMS • No reCAPTCHA</p>
+<!-- CATEGORIES -->
+
+<div class="categories">
+  <button data-filter="All">All Products</button>
+  <button data-filter="Buy">For Sale</button>
+  <button data-filter="Rent">For Rent</button>
+  <button id="sellNav">Sell Products</button>
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div>
+    <h1>Welcome to Your Shopping!</h1>
+    <p>Buy, sell and discover products from your campus community.</p>
+    <button id="exploreBtn">Explore Products</button>
+  </div>
+  <div class="hero-icon">🛍️</div>
 </section>
 
-<section class="card hidden" id="dashboard">
-<h2>Welcome to Campus Marketplace!</h2>
-<p id="userInfo"></p>
-<p>You can both buy and sell products.</p>
-<button id="logout">Logout</button>
+<main class="container">
+
+<!-- LOGIN -->
+
+<section class="login-wrap card" id="loginBox">
+  <h2>Welcome Back!</h2>
+  <p class="small">Login or register to access the marketplace.</p>
+
+  <input id="studentName" placeholder="Your full name">
+  <input id="phone" type="tel" placeholder="+91XXXXXXXXXX">
+
+  <button class="primary-btn" id="loginBtn">
+    Enter Marketplace
+  </button>
+
+  <p id="loginMessage" class="small"></p>
+  <p class="small">No OTP • No SMS • No reCAPTCHA</p>
 </section>
+
+<!-- DASHBOARD -->
+
+<section class="card dashboard hidden" id="dashboard">
+  <h2>Hello, <span id="welcomeName">Student</span>! 👋</h2>
+  <p id="userInfo"></p>
+  <p style="margin-top:10px">
+    You can buy and sell products using the same account.
+  </p>
+  <button class="logout-btn" id="logout">Logout</button>
+</section>
+
+<!-- SELLER -->
 
 <section class="card hidden" id="sellerBox">
-<h2>Sell or Rent a Product</h2>
+  <div class="section-title">
+    <h2>Sell or Rent Your Product</h2>
+    <p>List your product for other students.</p>
+  </div>
 
-<input id="productName" placeholder="Product name">
-<input id="productPrice" type="number" min="1" placeholder="Price in ₹">
+  <input id="productName" placeholder="Product name">
+  <input id="productPrice" type="number" min="1" placeholder="Price in ₹">
 
-<select id="productType">
-<option value="Buy">For Sale</option>
-<option value="Rent">For Rent</option>
-</select>
+  <select id="productType">
+    <option value="Buy">For Sale</option>
+    <option value="Rent">For Rent</option>
+  </select>
 
-<input id="productImage" placeholder="Image URL (optional)">
+  <input id="productImage" placeholder="Product image URL (optional)">
 
-<textarea id="productDescription"
-placeholder="Product description"
-style="height:90px"></textarea>
+  <textarea id="productDescription"
+    placeholder="Describe your product..."
+    rows="4"></textarea>
 
-<button id="addProduct">Publish Product</button>
-<p id="sellerMessage" class="small"></p>
+  <button class="primary-btn" id="addProduct">
+    Publish Product
+  </button>
+
+  <p id="sellerMessage" class="small"></p>
 </section>
 
-<section class="card hidden" id="marketBox">
-<h2>Available Products</h2>
-<div id="products">Loading products...</div>
+<!-- PRODUCTS -->
+
+<section id="marketBox">
+  <div class="section-title">
+    <h2>Explore Products</h2>
+    <p>Discover products available in your campus marketplace.</p>
+  </div>
+
+  <div id="products" class="product-grid">
+    <p>Loading products...</p>
+  </div>
 </section>
 
-</div>
+</main>
+
+<footer>
+  <h2>Your Shopping 🛍️</h2>
+  <p>Buy • Sell • Rent • Connect</p>
+  <p>Made for the student community.</p>
+  <p>© 2026 Your Shopping. All rights reserved.</p>
+</footer>
 
 <script type="module">
 
@@ -88,33 +529,34 @@ import {initializeApp} from
 "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
 import {
-getAuth,
-signInAnonymously,
-onAuthStateChanged,
-signOut
+  getAuth,
+  signInAnonymously,
+  onAuthStateChanged,
+  signOut
 } from
 "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {
-getFirestore,
-doc,
-setDoc,
-getDoc,
-addDoc,
-collection,
-onSnapshot,
-serverTimestamp
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  addDoc,
+  collection,
+  onSnapshot,
+  serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-// YOUR FIREBASE CONFIGURATION
+// YOUR EXISTING FIREBASE CONFIGURATION
+
 const firebaseConfig = {
-apiKey:"AIzaSyDQk5xe28AujBZMXnCu_KbY-TVHRktvsGI",
-authDomain:"campus-marketplace-fd855.firebaseapp.com",
-projectId:"campus-marketplace-fd855",
-storageBucket:"campus-marketplace-fd855.firebasestorage.app",
-messagingSenderId:"1012988673137",
-appId:"1:1012988673137:web:7a3c4d2bc20eb898562fd0"
+  apiKey:"AIzaSyDQk5xe28AujBZMXnCu_KbY-TVHRktvsGI",
+  authDomain:"campus-marketplace-fd855.firebaseapp.com",
+  projectId:"campus-marketplace-fd855",
+  storageBucket:"campus-marketplace-fd855.firebasestorage.app",
+  messagingSenderId:"1012988673137",
+  appId:"1:1012988673137:web:7a3c4d2bc20eb898562fd0"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -124,229 +566,322 @@ const db = getFirestore(app);
 let currentUser = null;
 let studentProfile = null;
 let unsubscribeProducts = null;
+let allProducts = [];
+let selectedFilter = "All";
 
 const $ = id => document.getElementById(id);
 
-function message(id,text){
-$(id).textContent=text;
+function message(id,text) {
+  $(id).textContent = text;
 }
 
-// LOGIN WITHOUT OTP
+// LOGIN
+
 $("loginBtn").addEventListener("click",async()=>{
 
-const name=$("studentName").value.trim();
-const phone=$("phone").value.trim();
+  const name = $("studentName").value.trim();
+  const phone = $("phone").value.trim();
 
-if(name.length<2){
-message("loginMessage","Please enter your name.");
-return;
-}
+  if(name.length < 2) {
+    message("loginMessage","Please enter your name.");
+    return;
+  }
 
-if(!/^\+[1-9]\d{7,14}$/.test(phone)){
-message("loginMessage","Enter mobile number with country code, e.g. +91XXXXXXXXXX");
-return;
-}
+  if(!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    message("loginMessage","Enter your mobile number with country code.");
+    return;
+  }
 
-$("loginBtn").disabled=true;
-message("loginMessage","Logging in...");
+  $("loginBtn").disabled = true;
+  message("loginMessage","Logging in...");
 
-try{
+  try {
 
-const result=await signInAnonymously(auth);
-currentUser=result.user;
+    const result = await signInAnonymously(auth);
+    currentUser = result.user;
 
-await setDoc(doc(db,"users",currentUser.uid),{
-name:name,
-phone:phone,
-updatedAt:serverTimestamp()
-},{merge:true});
+    await setDoc(doc(db,"users",currentUser.uid),{
+      name:name,
+      phone:phone,
+      updatedAt:serverTimestamp()
+    },{merge:true});
 
-studentProfile={name,phone};
-showDashboard();
+    studentProfile = {name,phone};
+    showDashboard();
 
-}catch(error){
-message("loginMessage",error.message);
-}finally{
-$("loginBtn").disabled=false;
-}
+  } catch(error) {
+    message("loginMessage",error.message);
+  } finally {
+    $("loginBtn").disabled = false;
+  }
 
 });
 
-// AUTH SESSION CHECK
+// AUTH SESSION
+
 onAuthStateChanged(auth,async(user)=>{
 
-if(!user)return;
+  if(!user) return;
 
-try{
-currentUser=user;
+  try {
 
-const userDoc=await getDoc(doc(db,"users",user.uid));
+    currentUser = user;
 
-if(userDoc.exists()){
-studentProfile=userDoc.data();
-showDashboard();
-}else{
-$("loginBox").classList.remove("hidden");
-}
+    const userDoc = await getDoc(doc(db,"users",user.uid));
 
-}catch(error){
-message("loginMessage",error.message);
-}
+    if(userDoc.exists()) {
+      studentProfile = userDoc.data();
+      showDashboard();
+    }
+
+  } catch(error) {
+    message("loginMessage",error.message);
+  }
 
 });
 
-// SHOW DASHBOARD
-function showDashboard(){
+// DASHBOARD
 
-if(!currentUser || !studentProfile)return;
+function showDashboard() {
 
-$("loginBox").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-$("sellerBox").classList.remove("hidden");
-$("marketBox").classList.remove("hidden");
+  if(!currentUser || !studentProfile) return;
 
-$("userInfo").textContent=
-"Student: "+studentProfile.name+
-" | Mobile: "+studentProfile.phone;
+  $("loginBox").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("sellerBox").classList.remove("hidden");
 
-loadProducts();
+  $("accountBtn").textContent = "My Account";
+  $("welcomeName").textContent = studentProfile.name;
+
+  $("userInfo").textContent =
+    "Student: "+studentProfile.name+
+    " | Mobile: "+studentProfile.phone;
+
+  loadProducts();
 }
 
 // PUBLISH PRODUCT
+
 $("addProduct").addEventListener("click",async()=>{
 
-if(!currentUser || !studentProfile)return;
+  if(!currentUser || !studentProfile) return;
 
-const name=$("productName").value.trim();
-const price=Number($("productPrice").value);
-const description=$("productDescription").value.trim();
-const imageUrl=$("productImage").value.trim();
-const type=$("productType").value;
+  const name = $("productName").value.trim();
+  const price = Number($("productPrice").value);
+  const description = $("productDescription").value.trim();
+  const imageUrl = $("productImage").value.trim();
+  const type = $("productType").value;
 
-if(!name || !Number.isFinite(price) || price<=0){
-message("sellerMessage","Enter product name and valid price.");
-return;
-}
+  if(!name || !Number.isFinite(price) || price <= 0) {
+    message("sellerMessage","Enter product name and valid price.");
+    return;
+  }
 
-try{
+  if(imageUrl && !/^https?:\/\//i.test(imageUrl)) {
+    message("sellerMessage","Please enter a valid image URL.");
+    return;
+  }
 
-await addDoc(collection(db,"products"),{
-name:name,
-price:price,
-type:type,
-imageUrl:imageUrl,
-description:description,
-sellerId:currentUser.uid,
-sellerName:studentProfile.name,
-sellerPhone:studentProfile.phone,
-createdAt:serverTimestamp(),
-isActive:true
-});
+  $("addProduct").disabled = true;
+  message("sellerMessage","Publishing product...");
 
-message("sellerMessage","Product published successfully!");
+  try {
 
-$("productName").value="";
-$("productPrice").value="";
-$("productImage").value="";
-$("productDescription").value="";
+    await addDoc(collection(db,"products"),{
+      name:name,
+      price:price,
+      type:type,
+      imageUrl:imageUrl,
+      description:description,
+      sellerId:currentUser.uid,
+      sellerName:studentProfile.name,
+      sellerPhone:studentProfile.phone,
+      createdAt:serverTimestamp(),
+      isActive:true
+    });
 
-}catch(error){
-message("sellerMessage",error.message);
-}
+    message("sellerMessage","Product published successfully!");
+
+    $("productName").value = "";
+    $("productPrice").value = "";
+    $("productImage").value = "";
+    $("productDescription").value = "";
+
+  } catch(error) {
+    message("sellerMessage",error.message);
+  } finally {
+    $("addProduct").disabled = false;
+  }
 
 });
 
 // LOAD PRODUCTS
-function loadProducts(){
 
-if(unsubscribeProducts)unsubscribeProducts();
+function loadProducts() {
 
-unsubscribeProducts=onSnapshot(
-collection(db,"products"),
-snapshot=>{
+  if(unsubscribeProducts) unsubscribeProducts();
 
-const area=$("products");
-area.innerHTML="";
+  unsubscribeProducts = onSnapshot(
+    collection(db,"products"),
+    snapshot=>{
 
-const available=snapshot.docs.filter(
-d=>d.data().isActive!==false
-);
+      allProducts = snapshot.docs
+        .filter(d=>d.data().isActive !== false)
+        .map(d=>({id:d.id,...d.data()}));
 
-if(available.length===0){
-area.textContent="No products listed yet.";
-return;
-}
+      renderProducts();
 
-available.forEach(productDoc=>{
-
-const p=productDoc.data();
-
-const item=document.createElement("div");
-item.className="product";
-
-const title=document.createElement("h3");
-title.textContent=p.name||"Product";
-
-const price=document.createElement("p");
-price.textContent="₹"+(p.price??"Ask seller")+
-" • "+(p.type||"Sale");
-
-const description=document.createElement("p");
-description.textContent=p.description||"";
-
-const seller=document.createElement("p");
-seller.textContent="Seller: "+(p.sellerName||"Student");
-
-item.append(title,price,description,seller);
-
-if(p.imageUrl){
-
-const img=document.createElement("img");
-img.src=p.imageUrl;
-img.alt=p.name||"Product image";
-img.onerror=()=>img.remove();
-item.prepend(img);
+    },
+    error=>{
+      $("products").textContent =
+        "Could not load products: "+error.message;
+    }
+  );
 
 }
 
-if(p.sellerPhone){
+// DISPLAY PRODUCTS
 
-const contact=document.createElement("a");
+function renderProducts() {
 
-contact.href="https://wa.me/"+
-p.sellerPhone.replace(/\D/g,"");
+  const area = $("products");
+  area.innerHTML = "";
 
-contact.target="_blank";
-contact.rel="noopener noreferrer";
-contact.textContent="Contact seller on WhatsApp";
+  const search = $("searchInput").value.trim().toLowerCase();
 
-item.append(contact);
+  const filtered = allProducts.filter(p=>{
+
+    const matchesSearch =
+      (p.name||"").toLowerCase().includes(search) ||
+      (p.description||"").toLowerCase().includes(search);
+
+    const matchesType =
+      selectedFilter === "All" ||
+      p.type === selectedFilter;
+
+    return matchesSearch && matchesType;
+
+  });
+
+  if(filtered.length === 0) {
+    area.textContent = "No matching products found.";
+    return;
+  }
+
+  filtered.forEach(p=>{
+
+    const item = document.createElement("article");
+    item.className = "product";
+
+    if(p.imageUrl) {
+      const img = document.createElement("img");
+      img.src = p.imageUrl;
+      img.alt = p.name || "Product image";
+      img.onerror = ()=>img.remove();
+      item.appendChild(img);
+    }
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const title = document.createElement("h3");
+    title.textContent = p.name || "Product";
+
+    const type = document.createElement("span");
+    type.className = "type";
+    type.textContent = p.type === "Rent" ? "For Rent" : "For Sale";
+
+    const price = document.createElement("p");
+    price.className = "price";
+    price.textContent = "₹"+(p.price ?? "Ask seller");
+
+    const description = document.createElement("p");
+    description.className = "description";
+    description.textContent = p.description || "No description available.";
+
+    const seller = document.createElement("p");
+    seller.className = "seller";
+    seller.textContent = "Seller: "+(p.sellerName || "Student");
+
+    info.append(title,type,price,description,seller);
+
+    if(p.sellerPhone) {
+
+      const contact = document.createElement("a");
+
+      contact.href =
+        "https://wa.me/"+p.sellerPhone.replace(/\D/g,"");
+
+      contact.target = "_blank";
+      contact.rel = "noopener noreferrer";
+      contact.className = "contact-btn";
+      contact.textContent = "Contact Seller on WhatsApp";
+
+      info.appendChild(contact);
+    }
+
+    item.appendChild(info);
+    area.appendChild(item);
+
+  });
 
 }
 
-area.append(item);
+// SEARCH
+
+$("searchInput").addEventListener("input",renderProducts);
+
+$("searchBtn").addEventListener("click",renderProducts);
+
+// FILTERS
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    selectedFilter = button.dataset.filter;
+    renderProducts();
+
+    $("marketBox").scrollIntoView({behavior:"smooth"});
+
+  });
 
 });
 
-},
-error=>{
-$("products").textContent=
-"Could not load products: "+error.message;
-}
-);
+// NAVIGATION
 
-}
+$("sellNav").addEventListener("click",()=>{
+  $("sellerBox").scrollIntoView({behavior:"smooth"});
+});
+
+$("exploreBtn").addEventListener("click",()=>{
+  $("marketBox").scrollIntoView({behavior:"smooth"});
+});
+
+$("accountBtn").addEventListener("click",()=>{
+
+  const target = currentUser && studentProfile
+    ? $("dashboard")
+    : $("loginBox");
+
+  target.scrollIntoView({behavior:"smooth"});
+
+});
 
 // LOGOUT
+
 $("logout").addEventListener("click",async()=>{
 
-try{
-if(unsubscribeProducts)unsubscribeProducts();
-await signOut(auth);
-location.reload();
-}catch(error){
-alert(error.message);
-}
+  try {
+
+    if(unsubscribeProducts) unsubscribeProducts();
+
+    await signOut(auth);
+    location.reload();
+
+  } catch(error) {
+    alert(error.message);
+  }
 
 });
 

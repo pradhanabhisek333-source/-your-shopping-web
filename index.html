@@ -90,20 +90,17 @@ min="1" placeholder="Price in ₹">
 <option value="Rent">For Rent</option>
 </select>
 
-<label>Choose product photo</label>
-<input id="productFile" type="file"
-accept="image/jpeg,image/png,image/webp">
+<label>Choose Product Photo</label>
+<input
+  id="productFile"
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+  required
+>
 
 <img id="preview" class="preview" alt="Photo preview">
 
-<p class="small">Maximum image size: 5 MB.</p>
-
-<input id="productImage"
-placeholder="Or paste an image URL (optional)">
-
-<textarea id="productDescription"
-placeholder="Product description"
-style="height:90px"></textarea>
+<p class="small">Maximum image size: 5 MB</p>
 
 <div id="progress">
 <div id="progressBar"></div>
